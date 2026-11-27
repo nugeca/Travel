@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TravelMate — путешествия, которые вдохновляют</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✈</span> TravelMate</a>
+      <nav id="nav">
+        <button class="nav-item active" data-page="home">⌂ <span>Главная</span></button>
+        <button class="nav-item" data-page="flights">✈ <span>Авиабилеты</span></button>
+        <button class="nav-item" data-page="hotels">▣ <span>Отели</span></button>
+        <button class="nav-item" data-page="tours">◉ <span>Туры</span></button>
+        <button class="nav-item" data-page="bookings">▦ <span>Мои бронирования</span></button>
+        <button class="nav-item" data-page="favorites">♡ <span>Избранное</span></button>
+        <button class="nav-item" data-page="wallet">◈ <span>Кошелёк</span></button>
+        <button class="nav-item" data-page="profile">♙ <span>Профиль</span></button>
+        <button class="nav-item admin-only hidden" data-page="admin">⚙ <span>Админ-панель</span></button>
+      </nav>
+      <div class="side-promo">
+        <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=500&q=85" alt="Санторини">
+        <b>Открой мир с TravelMate</b>
+        <small>Новые впечатления начинаются здесь.</small>
+      </div>
+      <button id="themeToggle" class="theme-toggle">☾ <span>Переключить тему</span></button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <label class="global-search">⌕ <input id="globalSearch" placeholder="Куда хотите отправиться?"></label>
+        <div class="top-actions"><button class="icon-btn balance-chip hidden" id="balanceChip" aria-label="Кошелёк"></button><button class="icon-btn" aria-label="Уведомления" id="notifications">♧</button><button class="profile-chip" id="openAuth"><span class="avatar">М</span><span id="profileLabel">Войти</span>⌄</button></div>
+      </header>
+
+      <section id="page-home" class="page active">
+        <section class="hero" id="hero">
+          <div class="hero-content">
+            <span class="eyebrow">ТВОЁ СЛЕДУЮЩЕЕ ПРИКЛЮЧЕНИЕ</span>
+            <h1>Путешествия,<br>которые <em>вдохновляют</em></h1>
+            <p>Бронируй авиабилеты, находи идеальные отели и открывай новые горизонты вместе с TravelMate.</p>
+          </div>
+          <div class="season-pill"><strong>127 450</strong><span>туристов в этом сезоне</span><b>↗ +18%</b></div>
+          <div class="booking-box">
+            <div class="tabs" id="mainTabs">
+              <button class="tab active" data-tab="flights">✈ Авиабилеты</button>
+              <button class="tab" data-tab="hotels">▣ Отели</button>
+              <button class="tab" data-tab="tours">◉ Туры</button>
+            </div>
+            <form id="searchForm" class="search-grid">
+              <label><small>Откуда</small><input id="origin" value="Москва (MOW)" required></label>
+              <label><small>Куда</small><input id="destination" value="Дубай (DXB)" required></label>
+              <label><small>Дата</small><input id="travelDate" type="date" value="2026-12-25" required></label>
+              <label><small>Пассажиры</small><select id="passengers"><option>1 взрослый</option><option>2 взрослых</option><option>3 взрослых</option><option>4 взрослых</option></select></label>
+              <button class="primary search-button">⌕ Найти</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="promo-entry reveal">
+          <div class="promo-entry-left">
+            <b>У меня есть промокод</b>
+            <small>Введите код — проверим и сохраним в аккаунт.</small>
+          </div>
+          <div class="promo-entry-right">
+            <input id="homePromo" placeholder="SALE15 / BONUS10 / WELCOME500">
+            <button class="primary" id="homePromoApply">Проверить</button>
+            <span id="homePromoStatus" class="promo-status"></span>
+          </div>
+        </section>
+
+        <div id="searchNotice" class="notice hidden"></div>
+        <section class="feature-grid">
+          <article class="feature-card hotel-feature reveal tilt">
+            <div class="card-top"><span class="rating">★ 4.9</span><button class="heart" data-favorite="Grand Horizon Hotel">♡</button></div>
+            <div class="feature-info"><h3>Grand Horizon Hotel</h3><p>о. Санторини, Греция</p><div class="card-bottom"><b>от 14 990 ₽ <small>/ ночь</small></b><button class="primary book-hotel">Забронировать</button></div></div>
+          </article>
+          <article class="feature-card flight-feature reveal tilt">
+            <div class="card-top"><span class="tag">Лучший выбор</span><button class="heart" data-favorite="Москва — Дубай">♡</button></div>
+            <div class="feature-info"><h3>Москва → Дубай</h3><p>Прямой рейс · 5 ч 20 мин</p><div class="card-bottom"><b>от 24 990 ₽</b><button class="primary buy-flight">Купить билет</button></div></div>
+          </article>
+          <article class="reviews-card reveal">
+            <div class="reviews-head"><h3>Отзывы путешественников</h3><button class="text-link" id="showReviews">Все отзывы ↗</button></div>
+            <div class="review-summary">
+              <div>
+                <strong>4.8 <span>★★★★★</span></strong>
+                <small>На основе 124 690 отзывов</small>
+                <div class="rating-bars"><div>5 ★ <i><b style="width:78%"></b></i>78%</div><div>4 ★ <i><b style="width:14%"></b></i>14%</div><div>3 ★ <i><b style="width:6%"></b></i>6%</div><div>2 ★ <i><b style="width:1%"></b></i>1%</div><div>1 ★ <i><b style="width:1%"></b></i>1%</div></div>
+              </div>
+              <div class="reviews-carousel" id="reviewsCarousel">
+                <div class="review-slide" id="reviewSlide"></div>
+                <div class="carousel-dots" id="carouselDots"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="promos">
+          <div class="promo-card reveal"><b>3 000 ₽ в подарок</b><span>на баланс при регистрации</span></div>
+          <div class="promo-card reveal"><b>BONUS10</b><span>+10% к первому пополнению</span></div>
+          <div class="promo-card reveal"><b>SALE15</b><span>скидка 15% на любой заказ</span></div>
+          <div class="promo-card reveal"><b>WELCOME500</b><span>+500 ₽ при пополнении, один раз</span></div>
+        </section>
+
+        <section class="destinations">
+          <div class="section-heading"><h2>Популярные направления</h2><button class="text-link" data-page="flights">Смотреть все →</button></div>
+          <div class="destination-grid">
+            <button class="destination reveal" data-destination="Париж"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=85" alt="Париж"><span><b>Париж</b><small>Франция</small></span></button>
+            <button class="destination reveal" data-destination="Дубай"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=85" alt="Дубай"><span><b>Дубай</b><small>ОАЭ</small></span></button>
+            <button class="destination reveal" data-destination="Бали"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=85" alt="Бали"><span><b>Бали</b><small>Индонезия</small></span></button>
+            <button class="destination reveal" data-destination="Токио"><img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=85" alt="Токио"><span><b>Токио</b><small>Япония</small></span></button>
+          </div>
+        </section>
+      </section>
+
+      <section id="page-flights" class="page">
+        <div class="page-heading"><span class="eyebrow">ЛЕТИ К СВОЕЙ МЕЧТЕ</span><h1>Авиабилеты</h1><p>Найди удобный рейс для своего следующего путешествия.</p></div>
+        <div class="simple-search"><label>Откуда<input id="flightFrom" value="Москва"></label><label>Куда<input id="flightTo" value="Дубай"></label><label>Дата<input type="date" id="flightDate" value="2026-12-25"></label><button class="primary" id="flightSearch">Найти рейсы</button></div>
+        <div class="filter-bar"><span>Сортировка:</span><button class="chip active" data-sort-flights="asc">Цена ↑</button><button class="chip" data-sort-flights="desc">Цена ↓</button><span id="flightCount" class="muted"></span></div>
+        <div id="flightResults" class="result-list"></div>
+      </section>
+
+      <section id="page-hotels" class="page">
+        <div class="page-heading"><span class="eyebrow">ОТДЫХАЙ С КОМФОРТОМ</span><h1>Отели и апартаменты</h1><p>Подбери место, в котором захочется остаться подольше.</p></div>
+        <div class="simple-search"><label>Направление<input id="hotelCity" value="Санторини"></label><label>Заезд<input type="date" id="hotelDate" value="2026-12-25"></label><label>Гости<select id="hotelGuests"><option>2 гостя</option><option>1 гость</option><option>3 гостя</option><option>4 гостя</option></select></label><button class="primary" id="hotelSearch">Найти отели</button></div>
+        <div class="filter-bar"><span>Сортировка:</span><button class="chip active" data-sort-hotels="asc">Цена ↑</button><button class="chip" data-sort-hotels="desc">Цена ↓</button><button class="chip" data-sort-hotels="stars">Звёзды</button><span id="hotelCount" class="muted"></span></div>
+        <div id="hotelResults" class="hotel-grid"></div>
+      </section>
+
+      <section id="page-tours" class="page">
+        <div class="page-heading"><span class="eyebrow">ВСЁ ВКЛЮЧЕНО</span><h1>Туры</h1><p>Готовые пакеты: перелёт + отель + экскурсии.</p></div>
+        <div class="simple-search"><label>Направление<input id="tourCity" value="Дубай"></label><label>Дата<input type="date" id="tourDate" value="2026-12-25"></label><label>Ночей<select id="tourNights"><option>7</option><option>5</option><option>10</option><option>14</option></select></label><button class="primary" id="tourSearch">Найти туры</button></div>
+        <div class="filter-bar"><span>Сортировка:</span><button class="chip active" data-sort-tours="asc">Цена ↑</button><button class="chip" data-sort-tours="desc">Цена ↓</button><span id="tourCount" class="muted"></span></div>
+        <div id="tourResults" class="hotel-grid"></div>
+      </section>
+
+      <section id="page-bookings" class="page"><div class="page-heading"><span class="eyebrow">ТВОИ ПЛАНЫ</span><h1>Мои бронирования</h1><p>Все поездки в одном месте.</p></div><div id="bookingList" class="result-list empty-state">Здесь появятся твои билеты и бронирования.</div></section>
+      <section id="page-favorites" class="page"><div class="page-heading"><span class="eyebrow">СОХРАНЁННОЕ</span><h1>Избранное</h1><p>Места, которые хочется посетить.</p></div><div id="favoriteList" class="result-list empty-state">Сохраняй понравившиеся варианты сердечком.</div></section>
+      <section id="page-wallet" class="page"><div class="page-heading"><span class="eyebrow">ДЕМО-ПЛАТЕЖИ</span><h1>Кошелёк</h1><p>Пополняйте баланс и оплачивайте поездки. Реальные деньги не списываются.</p></div>
+        <div class="wallet-grid">
+          <div class="balance-card tilt" id="balanceCard"><small>Ваш баланс</small><strong id="walletBalance">0 ₽</strong><span>Промокоды при пополнении: BONUS10, WELCOME500</span></div>
+          <form id="topupForm" class="panel"><h3>Пополнить баланс</h3>
+            <div class="chips" id="amountChips"><button type="button" class="chip" data-amount="1000">1 000</button><button type="button" class="chip" data-amount="5000">5 000</button><button type="button" class="chip" data-amount="10000">10 000</button><button type="button" class="chip" data-amount="25000">25 000</button></div>
+            <label>Сумма, ₽<input id="topupAmount" type="number" min="100" max="500000" value="5000" required></label>
+            <label>Номер карты<input id="cardNum" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19" required></label>
+            <div class="two"><label>Срок<input id="cardExp" placeholder="12/29" maxlength="5" required></label><label>CVC<input id="cardCvc" inputmode="numeric" placeholder="123" maxlength="3" required></label></div>
+            <label>Промокод<input id="topupPromo" placeholder="BONUS10"></label>
+            <button class="primary">Пополнить</button><small>Подойдёт любая тестовая карта: 16 цифр, срок ММ/ГГ, CVC из 3 цифр.</small></form>
+        </div>
+        <h2 class="sub-h">История операций</h2><div id="txList" class="result-list"></div></section>
+      <section id="page-profile" class="page"><div class="page-heading"><span class="eyebrow">ТВОЙ TRAVELMATE</span><h1>Личный кабинет</h1><p>Управляй путешествиями и настройками профиля.</p></div><div class="profile-panel"><div class="avatar big" id="profileAvatar">М</div><h2 id="profileName">Гость</h2><p id="profileEmail">Войди или создай аккаунт, чтобы сохранять поездки.</p><div id="profileStats" class="stats hidden"></div><button class="primary" id="profileAuth">Войти / зарегистрироваться</button><button class="ghost hidden" id="profileLogout">Выйти из аккаунта</button></div></section>
+
+      <section id="page-admin" class="page">
+        <div class="page-heading"><span class="eyebrow">ТОЛЬКО ДЛЯ АДМИНА</span><h1>Админ-панель</h1><p>Полное управление пользователями, балансами и бронированиями.</p></div>
+
+        <div class="admin-stats" id="adminStats"></div>
+
+        <div class="admin-charts">
+          <div class="panel"><h3>Активность за 14 дней</h3><div id="adminChart" class="admin-chart"></div></div>
+          <div class="panel"><h3>Топ по балансу</h3><div id="adminTop" class="admin-top"></div></div>
+        </div>
+
+        <h2 class="sub-h">Все пользователи</h2>
+        <div class="panel">
+          <div class="admin-toolbar">
+            <input id="adminSearch" placeholder="Поиск по email или имени…">
+            <select id="adminSort">
+              <option value="created">По дате регистрации</option>
+              <option value="balance">По балансу</option>
+              <option value="bookings">По бронированиям</option>
+              <option value="name">По имени</option>
+            </select>
+            <button class="primary" id="adminBonusAll">Выдать 1000 ₽ всем</button>
+            <button class="ghost" id="adminExport">Экспорт JSON</button>
+            <button class="ghost" id="adminImportBtn">Импорт JSON</button>
+            <input type="file" id="adminImportFile" accept="application/json" class="hidden">
+            <button class="ghost danger" id="adminResetAll">Сбросить всё</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="adminUsersTable">
+              <thead><tr><th>Имя</th><th>Email</th><th>Баланс</th><th>Брони</th><th>Статус</th><th>Регистрация</th><th>Действия</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <h2 class="sub-h">Выдать / списать баланс</h2>
+        <div class="panel">
+          <div class="admin-balance-form">
+            <label>Email пользователя<input id="adminBalEmail" placeholder="user@example.com"></label>
+            <label>Сумма (₽, минус — списать)<input id="adminBalAmount" type="number" value="1000"></label>
+            <label>Комментарий<input id="adminBalNote" placeholder="Например: бонус за активность"></label>
+            <button class="primary" id="adminBalApply">Применить</button>
+          </div>
+        </div>
+
+        <h2 class="sub-h">Массовые операции</h2>
+        <div class="panel">
+          <div class="admin-balance-form">
+            <label>Сумма всем<input id="adminMassAmount" type="number" value="500"></label>
+            <label>Кому<select id="adminMassTarget"><option value="all">Всем</option><option value="active">Активным (есть брони)</option><option value="inactive">Без броней</option></select></label>
+            <label>Действие<select id="adminMassAction"><option value="add">Начислить</option><option value="sub">Списать</option></select></label>
+            <button class="primary" id="adminMassApply">Применить ко всем</button>
+          </div>
+        </div>
+
+        <h2 class="sub-h">Все бронирования</h2>
+        <div class="panel">
+          <div class="admin-toolbar"><input id="adminBookingsSearch" placeholder="Поиск по коду, названию или email…"></div>
+          <div class="admin-table-wrap"><table class="admin-table" id="adminBookingsTable"><thead><tr><th>Код</th><th>Тип</th><th>Название</th><th>Пользователь</th><th>Сумма</th><th>Дата</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <h2 class="sub-h">Все транзакции</h2>
+        <div class="panel"><div class="admin-table-wrap"><table class="admin-table" id="adminTxTable"><thead><tr><th>Пользователь</th><th>Операция</th><th>Сумма</th><th>Когда</th></tr></thead><tbody></tbody></table></div></div>
+
+        <h2 class="sub-h">Промокоды</h2>
+        <div class="panel">
+          <div class="admin-balance-form">
+            <label>Код<input id="adminPromoCode" placeholder="SUPER50"></label>
+            <label>Тип<select id="adminPromoType"><option value="pct">Процент</option><option value="fix">Фикс ₽</option></select></label>
+            <label>Значение<input id="adminPromoValue" type="number" value="10"></label>
+            <label>Где<select id="adminPromoScope"><option value="topup">Пополнение</option><option value="buy">Оплата</option></select></label>
+            <button class="primary" id="adminPromoAdd">Добавить</button>
+          </div>
+          <div id="adminPromoList" class="admin-promo-list"></div>
+        </div>
+
+        <h2 class="sub-h">Журнал действий админа</h2>
+        <div class="panel"><div id="adminAudit" class="admin-audit"></div></div>
+      </section>
+
+      <footer>TravelMate <span>Путешествуй свободно</span><span>Демо-проект · Все цены условные</span></footer>
+    </main>
+  </div>
+
+  <dialog id="authDialog"><form id="authForm"><button type="button" class="dialog-close" aria-label="Закрыть">×</button><h2 id="authTitle">Вход</h2><div class="seg"><button type="button" class="seg-btn active" data-mode="login">Вход</button><button type="button" class="seg-btn" data-mode="register">Регистрация</button></div><label id="nameWrap" class="hidden">Имя<input id="authName" placeholder="Как к тебе обращаться"></label><label>Электронная почта<input id="authEmail" type="email" placeholder="you@example.com" required></label><label>Пароль<input id="authPass" type="password" minlength="4" placeholder="Минимум 4 символа" required></label><button class="primary" id="authSubmit">Войти</button><small id="authHint"></small></form></dialog>
+
+  <dialog id="checkoutDialog" class="checkout-dialog">
+    <form id="checkoutForm">
+      <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+      <h2 id="checkoutTitle">Оформление</h2>
+      <p id="checkoutDescription"></p>
+      <div class="steps"><div class="step active" data-step="1"><b>1</b><span>Данные</span></div><div class="step" data-step="2"><b>2</b><span>Промокод</span></div><div class="step" data-step="3"><b>3</b><span>Оплата</span></div></div>
+      <div class="step-panel" data-panel="1">
+        <label><span id="qtyLabel">Количество</span><select id="qty"></select></label>
+        <label>Имя пассажира / гостя<input id="guestName" required placeholder="Имя и фамилия"></label>
+        <button type="button" class="primary" id="stepNext1">Далее →</button>
+      </div>
+      <div class="step-panel hidden" data-panel="2">
+        <label>Промокод<span class="inline"><input id="checkoutPromo" placeholder="SALE15"><button type="button" class="ghost" id="applyPromo">Применить</button></span></label>
+        <div id="promoStatus" class="promo-status"></div>
+        <button type="button" class="primary" id="stepNext2">Далее →</button>
+      </div>
+      <div class="step-panel hidden" data-panel="3">
+        <div class="sum" id="checkoutSum"></div>
+        <button class="primary" id="payBtn">Оплатить</button>
+        <button type="button" class="ghost" id="stepBack3">← Назад</button>
+      </div>
+      <div class="checkout-progress hidden" id="checkoutProgress">
+        <div class="spinner"></div>
+        <p>Обрабатываем оплату…</p>
+      </div>
+      <div class="checkout-success hidden" id="checkoutSuccess">
+        <div class="success-check">✓</div>
+        <h3>Оплачено!</h3>
+        <p>Ваш билет готов</p>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="ticketDialog"><button type="button" class="dialog-close" aria-label="Закрыть">×</button><div id="ticketBody"></div><button type="button" class="primary" id="printTicket">Распечатать или сохранить в PDF</button></dialog>
+  <dialog id="reviewDialog"><form method="dialog" id="reviewForm"><button class="dialog-close" value="cancel" aria-label="Закрыть">×</button><span class="eyebrow">ТВОЙ ОПЫТ ВАЖЕН</span><h2>Оставить отзыв</h2><label>Оценка<select id="reviewRating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><label>Отзыв<textarea id="reviewText" required placeholder="Расскажи о своём путешествии"></textarea></label><button class="primary" value="default">Опубликовать</button></form></dialog>
+
+  <dialog id="adminUserDialog"><form id="adminUserForm"><button type="button" class="dialog-close" aria-label="Закрыть">×</button><h2>Редактирование пользователя</h2><p id="adminUserEmail" class="muted"></p><label>Имя<input id="adminUserName"></label><label>Email<input id="adminUserEmailEdit"></label><label>Новый пароль (пусто = не менять)<input id="adminUserPass" type="password" placeholder="Минимум 4 символа"></label><div class="sum"><div><span>Баланс</span><b id="adminUserBalance"></b></div><div><span>Броней</span><b id="adminUserBookings"></b></div></div><button class="primary">Сохранить</button><button type="button" class="ghost danger" id="adminUserDelete">Удалить пользователя</button></form></dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <canvas id="confetti" class="confetti-canvas"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
